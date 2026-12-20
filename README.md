@@ -126,4 +126,4 @@ node archive/simulate.js 1000
 
 ## 许可
 
-本项目为内部原型设计实现，未附带开源许可证；如需对外分发请先补充许可证声明。
+本项目基于 [MIT License](LICENSE) 开源。
