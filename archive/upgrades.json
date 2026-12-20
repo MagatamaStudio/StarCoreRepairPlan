@@ -1,0 +1,969 @@
+[
+  {
+    "id": "u1_01",
+    "stage": 1,
+    "name": "磁力刮刀",
+    "desc": "加装高导磁采样头，每次手动点击额外剥离 +1.0 基础星尘。",
+    "type": "click",
+    "base_cost": 34,
+    "cost_mult": 1.48,
+    "effect": {
+      "click_flat": 1
+    },
+    "max_level": 8,
+    "requires": null
+  },
+  {
+    "id": "u1_02",
+    "stage": 1,
+    "name": "无人拾荒艇",
+    "desc": "部署微型轨道拖船，每秒自动拖回 +0.9 星尘微粒。",
+    "type": "auto",
+    "base_cost": 76,
+    "cost_mult": 1.42,
+    "effect": {
+      "auto_flat": 0.9
+    },
+    "max_level": 8,
+    "requires": null
+  },
+  {
+    "id": "u1_03",
+    "stage": 1,
+    "name": "碎片扫频仪",
+    "desc": "每完成 20 次聚尘点击触发一次扫描爆发，爆发收益 +25%。",
+    "type": "mechanic",
+    "base_cost": 209,
+    "cost_mult": 1.65,
+    "effect": {
+      "scan_burst_mult": 0.25
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u1_01:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_04",
+    "stage": 1,
+    "name": "货舱压缩格",
+    "desc": "扩容临时星尘存储上限 +4,500，防止前期溢出损耗。",
+    "type": "storage",
+    "base_cost": 266,
+    "cost_mult": 1.85,
+    "effect": {
+      "storage_cap_add": 8550
+    },
+    "max_level": 4,
+    "requires": null
+  },
+  {
+    "id": "u1_05",
+    "stage": 1,
+    "name": "液压缓冲臂",
+    "desc": "加固星核外环支架，稳定度上限 +4 且自然衰减降低 6%。",
+    "type": "stability",
+    "base_cost": 342,
+    "cost_mult": 1.55,
+    "effect": {
+      "stability_max_add": 4,
+      "stability_decay_mult": 0.94
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u1_02:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_06",
+    "stage": 1,
+    "name": "轨道清道夫",
+    "desc": "重型磁网采集器，每秒自动产出 +2.4 星尘。",
+    "type": "auto",
+    "base_cost": 494,
+    "cost_mult": 1.45,
+    "effect": {
+      "auto_flat": 2.4
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u1_02:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_07",
+    "stage": 1,
+    "name": "高频电弧锤",
+    "desc": "脉冲碎矿技术，使每次点击的星尘产出乘数 +15%。",
+    "type": "click",
+    "base_cost": 608,
+    "cost_mult": 1.5,
+    "effect": {
+      "click_mult": 0.15
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u1_01:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_08",
+    "stage": 1,
+    "name": "尘埃分选滤网",
+    "desc": "过滤惰性硅渣，所有自动采集产出乘数 +14%。",
+    "type": "auto",
+    "base_cost": 988,
+    "cost_mult": 1.52,
+    "effect": {
+      "auto_mult": 0.14
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u1_06:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_09",
+    "stage": 1,
+    "name": "应急结构胶",
+    "desc": "微机器人自动修补裂纹，每秒恢复 +0.04 稳定度。",
+    "type": "stability",
+    "base_cost": 1330,
+    "cost_mult": 1.6,
+    "effect": {
+      "stability_regen": 0.04
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u1_05:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u1_10",
+    "stage": 1,
+    "name": "聚尘核心重启",
+    "desc": "阶段里程碑：打通轨道阵列主供电，进入第 2 阶段并提升自动产出 +25%。",
+    "type": "milestone",
+    "base_cost": 23750,
+    "cost_mult": 1,
+    "effect": {
+      "unlock_stage": 2,
+      "auto_mult": 0.25
+    },
+    "max_level": 1,
+    "requires": {
+      "upgrades": [
+        "u1_04:2",
+        "u1_06:3",
+        "u1_07:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_01",
+    "stage": 2,
+    "name": "轨道集束镜",
+    "desc": "将散射星尘聚焦进主通道，每秒自动产出 +30 星尘。",
+    "type": "auto",
+    "base_cost": 11760,
+    "cost_mult": 1.35,
+    "effect": {
+      "auto_flat": 30
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u1_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_02",
+    "stage": 2,
+    "name": "脉冲过载器",
+    "desc": "点击切换为过载校准：每次点击 +20 基础星尘并推升 4.5% 过载值。",
+    "type": "click",
+    "base_cost": 14560,
+    "cost_mult": 1.38,
+    "effect": {
+      "click_flat": 20,
+      "overheat_per_click": 4.5
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u1_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_03",
+    "stage": 2,
+    "name": "甜蜜区稳压阀",
+    "desc": "当过载处于 45%–80% 甜蜜区时，全局自动产出倍率额外 +22%。",
+    "type": "thermal",
+    "base_cost": 21000,
+    "cost_mult": 1.5,
+    "effect": {
+      "sweetspot_mult_add": 0.22
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u2_02:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_04",
+    "stage": 2,
+    "name": "液氨循环管",
+    "desc": "加速热沉散失，每秒额外自然冷却 -0.7% 过载值。",
+    "type": "thermal",
+    "base_cost": 25200,
+    "cost_mult": 1.45,
+    "effect": {
+      "overheat_cool_rate": 0.7
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u2_02:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_05",
+    "stage": 2,
+    "name": "模块化仓储环",
+    "desc": "轨道外圈扩建，星尘存储上限 +120,000。",
+    "type": "storage",
+    "base_cost": 30800,
+    "cost_mult": 1.65,
+    "effect": {
+      "storage_cap_add": 336000
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u1_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_06",
+    "stage": 2,
+    "name": "同步校准仪",
+    "desc": "优化过载点击的相位精准度，点击星尘乘数 +18%。",
+    "type": "click",
+    "base_cost": 39200,
+    "cost_mult": 1.42,
+    "effect": {
+      "click_mult": 0.18
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u2_02:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_07",
+    "stage": 2,
+    "name": "自动熔炉阵列",
+    "desc": "串联熔融矿脉，所有自动产出乘数 +20%。",
+    "type": "auto",
+    "base_cost": 50400,
+    "cost_mult": 1.42,
+    "effect": {
+      "auto_mult": 0.2
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u2_01:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_08",
+    "stage": 2,
+    "name": "装甲隔热盾",
+    "desc": "过热锁死造成的稳定度惩罚降低 15%，稳定度上限 +3。",
+    "type": "stability",
+    "base_cost": 58800,
+    "cost_mult": 1.55,
+    "effect": {
+      "overheat_damage_mult": 0.85,
+      "stability_max_add": 3
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u2_04:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_09",
+    "stage": 2,
+    "name": "废热回收涡轮",
+    "desc": "主动点击泄压模式时，将散逸热能的 35% 转化为即时星尘。",
+    "type": "mechanic",
+    "base_cost": 89600,
+    "cost_mult": 1.6,
+    "effect": {
+      "cool_to_stardust_ratio": 0.35
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u2_03:2",
+        "u2_04:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u2_10",
+    "stage": 2,
+    "name": "热能旁路总阀",
+    "desc": "阶段里程碑：打通裂隙共鸣腔，进入第 3 阶段并将安全过热阈值放宽至 85%。",
+    "type": "milestone",
+    "base_cost": 728000,
+    "cost_mult": 1,
+    "effect": {
+      "unlock_stage": 3,
+      "overheat_cap_safe": 85
+    },
+    "max_level": 1,
+    "requires": {
+      "upgrades": [
+        "u2_03:2",
+        "u2_05:2",
+        "u2_07:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_01",
+    "stage": 3,
+    "name": "相位谐振线圈",
+    "desc": "捕捉虚空裂隙涟漪，每秒自动产出 +520 星尘。",
+    "type": "auto",
+    "base_cost": 391000,
+    "cost_mult": 1.38,
+    "effect": {
+      "auto_flat": 520
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u2_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_02",
+    "stage": 3,
+    "name": "节拍同步指环",
+    "desc": "卡准相位环高产区点击时，点击星尘乘数 +22%。",
+    "type": "click",
+    "base_cost": 493000,
+    "cost_mult": 1.4,
+    "effect": {
+      "click_mult": 0.22
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u2_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_03",
+    "stage": 3,
+    "name": "裂隙虹吸泵",
+    "desc": "从空间断层持续抽取游离物质，自动产出乘数 +25%。",
+    "type": "auto",
+    "base_cost": 782000,
+    "cost_mult": 1.42,
+    "effect": {
+      "auto_mult": 0.25
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u3_01:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_04",
+    "stage": 3,
+    "name": "共鸣修复矩阵",
+    "desc": "在蓝色【修复相位】点击大按钮，额外恢复 +1.2 稳定度。",
+    "type": "stability",
+    "base_cost": 918000,
+    "cost_mult": 1.5,
+    "effect": {
+      "repair_phase_heal": 1.2
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u3_02:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_05",
+    "stage": 3,
+    "name": "高能存储晶格",
+    "desc": "采用固态压缩矩阵，星尘存储上限 +6,000,000。",
+    "type": "storage",
+    "base_cost": 1088000,
+    "cost_mult": 1.7,
+    "effect": {
+      "storage_cap_add": 20400000
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u2_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_06",
+    "stage": 3,
+    "name": "蓄能叠层电容",
+    "desc": "紫色【蓄能相位】最大层数 +2，每层使下次高产点击与自动产出 +15%。",
+    "type": "mechanic",
+    "base_cost": 1428000,
+    "cost_mult": 1.55,
+    "effect": {
+      "resonance_stack_cap": 2,
+      "resonance_bonus": 0.15
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u3_02:2",
+        "u3_04:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_07",
+    "stage": 3,
+    "name": "热相隔离舱",
+    "desc": "自然冷却速率 +1.2%/s，且过载甜蜜区区间拓宽 +3%。",
+    "type": "thermal",
+    "base_cost": 1768000,
+    "cost_mult": 1.48,
+    "effect": {
+      "overheat_cool_rate": 1.2,
+      "sweetspot_width": 3
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u3_01:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_08",
+    "stage": 3,
+    "name": "量子微调镜",
+    "desc": "显著强化单次相位锁定的基础输出，点击基础值 +750。",
+    "type": "click",
+    "base_cost": 2210000,
+    "cost_mult": 1.45,
+    "effect": {
+      "click_flat": 750
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u3_02:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_09",
+    "stage": 3,
+    "name": "裂隙稳态锚",
+    "desc": "锚定空间坐标，所有来源的稳定度自然衰退降低 10%。",
+    "type": "stability",
+    "base_cost": 3060000,
+    "cost_mult": 1.6,
+    "effect": {
+      "stability_decay_mult": 0.9
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u3_04:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u3_10",
+    "stage": 3,
+    "name": "三相谐振合闸",
+    "desc": "阶段里程碑：锁定奇点外壳共振频率，进入第 4 阶段并提升自动产出 +35%。",
+    "type": "milestone",
+    "base_cost": 22100000,
+    "cost_mult": 1,
+    "effect": {
+      "unlock_stage": 4,
+      "auto_mult": 0.35
+    },
+    "max_level": 1,
+    "requires": {
+      "upgrades": [
+        "u3_03:2",
+        "u3_05:2",
+        "u3_06:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_01",
+    "stage": 4,
+    "name": "磁约束发生器",
+    "desc": "构建超高斯磁环阵列，每秒自动产出 +8,500 星尘。",
+    "type": "auto",
+    "base_cost": 14300000,
+    "cost_mult": 1.38,
+    "effect": {
+      "auto_flat": 8500
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u3_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_02",
+    "stage": 4,
+    "name": "镇压脉冲炮",
+    "desc": "点击转为磁约束镇压：每次点击 +6,500 基础星尘并提升异常镇压效率 +18%。",
+    "type": "click",
+    "base_cost": 18700000,
+    "cost_mult": 1.4,
+    "effect": {
+      "click_flat": 6500,
+      "suppress_efficiency": 0.18
+    },
+    "max_level": 6,
+    "requires": {
+      "upgrades": [
+        "u3_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_03",
+    "stage": 4,
+    "name": "奇点护盾壁",
+    "desc": "每次成功镇压过载异常可回复 +1.5 稳定度护盾，稳定度上限 +5。",
+    "type": "stability",
+    "base_cost": 24750000,
+    "cost_mult": 1.52,
+    "effect": {
+      "shield_per_suppress": 1.5,
+      "stability_max_add": 5
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u4_02:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_04",
+    "stage": 4,
+    "name": "狂暴吸积盘",
+    "desc": "强行加速内环物质吞噬，自动产出乘数 +28%，但每秒额外产生 +0.4% 过载。",
+    "type": "auto",
+    "base_cost": 31900000,
+    "cost_mult": 1.45,
+    "effect": {
+      "auto_mult": 0.28,
+      "overheat_gen_add": 0.4
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u4_01:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_05",
+    "stage": 4,
+    "name": "超导储库阵列",
+    "desc": "以零电阻超导环封存高密度星尘，存储上限 +150,000,000。",
+    "type": "storage",
+    "base_cost": 41250000,
+    "cost_mult": 1.72,
+    "effect": {
+      "storage_cap_add": 825000000
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u3_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_06",
+    "stage": 4,
+    "name": "反冲吸收器",
+    "desc": "抵消吸积盘的剧烈热浪，自然冷却速率 +2.0%/s。",
+    "type": "thermal",
+    "base_cost": 49500000,
+    "cost_mult": 1.5,
+    "effect": {
+      "overheat_cool_rate": 2
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u4_04:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_07",
+    "stage": 4,
+    "name": "极性反转阀",
+    "desc": "点击压制裂隙异常节点时，额外触发相当于 35% 秒产的星尘爆发。",
+    "type": "mechanic",
+    "base_cost": 66000000,
+    "cost_mult": 1.58,
+    "effect": {
+      "suppress_burst_mult": 0.35
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u4_02:3",
+        "u4_03:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_08",
+    "stage": 4,
+    "name": "引力透镜聚能",
+    "desc": "折射星核内部光压，使所有点击产出乘数 +28%。",
+    "type": "click",
+    "base_cost": 82500000,
+    "cost_mult": 1.46,
+    "effect": {
+      "click_mult": 0.28
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u4_02:3"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_09",
+    "stage": 4,
+    "name": "危机冗余备份",
+    "desc": "裂隙异常失控造成的稳定度扣减降低 20%，每秒稳定度恢复 +0.08。",
+    "type": "stability",
+    "base_cost": 110000000,
+    "cost_mult": 1.65,
+    "effect": {
+      "anomaly_penalty_mult": 0.8,
+      "stability_regen": 0.08
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u4_03:2",
+        "u4_06:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u4_10",
+    "stage": 4,
+    "name": "磁约束闭环",
+    "desc": "阶段里程碑：星核外壳结构完整锁定，进入第 5 阶段点火序列并提升自动产出 +40%。",
+    "type": "milestone",
+    "base_cost": 1182500000,
+    "cost_mult": 1,
+    "effect": {
+      "unlock_stage": 5,
+      "auto_mult": 0.4
+    },
+    "max_level": 1,
+    "requires": {
+      "upgrades": [
+        "u4_04:2",
+        "u4_05:2",
+        "u4_07:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_01",
+    "stage": 5,
+    "name": "点火预燃室",
+    "desc": "将轨道环全功率并入中心炉心，自动产出乘数 +32%。",
+    "type": "auto",
+    "base_cost": 95200000,
+    "cost_mult": 1.38,
+    "effect": {
+      "auto_mult": 0.32
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u4_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_02",
+    "stage": 5,
+    "name": "聚变注能器",
+    "desc": "点击转为星核注能：每次点火点击同步率推进 +22%，点击乘数 +25%。",
+    "type": "click",
+    "base_cost": 115600000,
+    "cost_mult": 1.4,
+    "effect": {
+      "ignition_per_click_mult": 0.22,
+      "click_mult": 0.25
+    },
+    "max_level": 5,
+    "requires": {
+      "upgrades": [
+        "u4_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_03",
+    "stage": 5,
+    "name": "终局稳定力场",
+    "desc": "抑制点火震荡，稳定度衰退降低 18%，每秒自动恢复 +0.12 稳定度。",
+    "type": "stability",
+    "base_cost": 142800000,
+    "cost_mult": 1.55,
+    "effect": {
+      "stability_decay_mult": 0.82,
+      "stability_regen": 0.12
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u5_01:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_04",
+    "stage": 5,
+    "name": "奇点超导容",
+    "desc": "为终极点火储备巨量燃料，存储上限 +500,000,000。",
+    "type": "storage",
+    "base_cost": 163200000,
+    "cost_mult": 1.65,
+    "effect": {
+      "storage_cap_add": 1700000000
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u4_10:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_05",
+    "stage": 5,
+    "name": "全频热能泄口",
+    "desc": "向深空定向辐射废热，自然冷却速率 +3.5%/s。",
+    "type": "thermal",
+    "base_cost": 190400000,
+    "cost_mult": 1.5,
+    "effect": {
+      "overheat_cool_rate": 3.5
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u5_01:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_06",
+    "stage": 5,
+    "name": "星环协处理器",
+    "desc": "全自动化注入微尘，每秒自动产出 +160,000 星尘。",
+    "type": "auto",
+    "base_cost": 210800000,
+    "cost_mult": 1.45,
+    "effect": {
+      "auto_flat": 160000
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u5_01:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_07",
+    "stage": 5,
+    "name": "光子催化针",
+    "desc": "提高点火单次脉冲密度，点击基础星尘 +85,000。",
+    "type": "click",
+    "base_cost": 244800000,
+    "cost_mult": 1.45,
+    "effect": {
+      "click_flat": 85000
+    },
+    "max_level": 4,
+    "requires": {
+      "upgrades": [
+        "u5_02:2"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_08",
+    "stage": 5,
+    "name": "谐波锁定器",
+    "desc": "减少能量耗散，每次点火点击消耗的星尘降低 12%。",
+    "type": "mechanic",
+    "base_cost": 289000000,
+    "cost_mult": 1.6,
+    "effect": {
+      "ignition_cost_mult": 0.88
+    },
+    "max_level": 3,
+    "requires": {
+      "upgrades": [
+        "u5_02:3",
+        "u5_05:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_09",
+    "stage": 5,
+    "name": "创世冗余核心",
+    "desc": "即便陷入极端震荡，稳定度最低锁定在 10 以上，自动产出 +20%。",
+    "type": "stability",
+    "base_cost": 374000000,
+    "cost_mult": 1.7,
+    "effect": {
+      "stability_floor": 10,
+      "auto_mult": 0.2
+    },
+    "max_level": 2,
+    "requires": {
+      "upgrades": [
+        "u5_03:2",
+        "u5_04:1"
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "u5_10",
+    "stage": 5,
+    "name": "终极点火锁",
+    "desc": "终局里程碑：解除最后一道安全栓，允许同步率突破 75% 冲刺至 100% 触发结局。",
+    "type": "milestone",
+    "base_cost": 612000000,
+    "cost_mult": 1,
+    "effect": {
+      "unlock_final_ignition": true
+    },
+    "max_level": 1,
+    "requires": {
+      "upgrades": [
+        "u5_02:3",
+        "u5_04:2",
+        "u5_08:1"
+      ],
+      "flags": []
+    }
+  }
+]

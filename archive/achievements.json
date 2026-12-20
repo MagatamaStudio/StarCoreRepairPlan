@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ach_01",
+    "name": "第一粒星尘",
+    "desc": "完成第 1 次大按钮手动采集。",
+    "category": "milestone",
+    "condition": { "total_clicks": 1 }
+  },
+  {
+    "id": "ach_02",
+    "name": "无人值守",
+    "desc": "第 1 阶段同时运行 5 级以上无人拾荒艇。",
+    "category": "stage1",
+    "condition": { "upgrade_level": { "id": "u1_02", "min": 5 } }
+  },
+  {
+    "id": "ach_03",
+    "name": "轨道唤醒者",
+    "desc": "解锁第 2 阶段【轨道矩阵】。",
+    "category": "milestone",
+    "condition": { "stage": 2 }
+  },
+  {
+    "id": "ach_04",
+    "name": "甜蜜区舞者",
+    "desc": "在第 2 阶段累计将过载维持在 45%–80% 甜蜜区达 180 秒。",
+    "category": "mechanic",
+    "condition": { "sweetspot_seconds": 180 }
+  },
+  {
+    "id": "ach_05",
+    "name": "零失误散热",
+    "desc": "在未触发任何一次 90%+ 过热锁死的情况下完成第 2 阶段。",
+    "category": "skill",
+    "condition": { "stage_completed": 2, "overheat_lockouts": 0 }
+  },
+  {
+    "id": "ach_06",
+    "name": "节拍大师",
+    "desc": "在第 3 阶段连续 12 次在【高产/蓄能相位】精准命中大按钮。",
+    "category": "mechanic",
+    "condition": { "phase_perfect_streak": 12 }
+  },
+  {
+    "id": "ach_07",
+    "name": "满载共鸣",
+    "desc": "第 3 阶段一次性叠满蓄能电容上限并引爆高产点击。",
+    "category": "stage3",
+    "condition": { "max_resonance_burst": 1 }
+  },
+  {
+    "id": "ach_08",
+    "name": "高压镇压官",
+    "desc": "在第 4 阶段累计成功镇压 40 次磁约束热异常。",
+    "category": "mechanic",
+    "condition": { "anomalies_suppressed": 40 }
+  },
+  {
+    "id": "ach_09",
+    "name": "铁腕稳态",
+    "desc": "整局游戏从未触发紧急自保停机（稳定度未跌至 0）。",
+    "category": "skill",
+    "condition": { "emergency_shutdowns": 0, "game_finished": true }
+  },
+  {
+    "id": "ach_10",
+    "name": "风险赌徒",
+    "desc": "单局内在事件中累计选择 6 次以上高危/增压选项。",
+    "category": "event",
+    "condition": { "risky_choices": 6 }
+  },
+  {
+    "id": "ach_11",
+    "name": "谨慎工程师",
+    "desc": "单局内在事件中累计选择 6 次以上稳态/冷却保护选项。",
+    "category": "event",
+    "condition": { "safe_choices": 6 }
+  },
+  {
+    "id": "ach_12",
+    "name": "尘封往事",
+    "desc": "单局触发并解决至少 3 个稀有（rare）事件。",
+    "category": "event",
+    "condition": { "rare_events_resolved": 3 }
+  },
+  {
+    "id": "ach_13",
+    "name": "全频升级",
+    "desc": "单局内累计购买至少 80 级任意升级项。",
+    "category": "economy",
+    "condition": { "total_upgrade_levels": 80 }
+  },
+  {
+    "id": "ach_14",
+    "name": "十亿聚尘",
+    "desc": "单局累计采集星尘总量突破 1,000,000,000。",
+    "category": "economy",
+    "condition": { "lifetime_stardust": 1000000000 }
+  },
+  {
+    "id": "ach_15",
+    "name": "疾风修复",
+    "desc": "在 98 分钟内完成单局游戏并达成任一结局。",
+    "category": "pacing",
+    "condition": { "completion_time_sec_max": 5880, "game_finished": true }
+  },
+  {
+    "id": "ach_16",
+    "name": "黄金黎明",
+    "desc": "达成结局 E1《黄金黎明：星核重燃》。",
+    "category": "ending",
+    "condition": { "ending": "E1_PERFECT_IGNITION" }
+  },
+  {
+    "id": "ach_17",
+    "name": "炽烈余烬",
+    "desc": "达成结局 E2《炽烈余烬：超载新生》。",
+    "category": "ending",
+    "condition": { "ending": "E2_SUPERNOVA_GAMBIT" }
+  },
+  {
+    "id": "ach_18",
+    "name": "冰封守望",
+    "desc": "达成结局 E3《静默守望：冰封方舟》。",
+    "category": "ending",
+    "condition": { "ending": "E3_CRYO_PRESERVATION" }
+  }
+]

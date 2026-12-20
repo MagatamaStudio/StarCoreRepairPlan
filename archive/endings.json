@@ -1,0 +1,117 @@
+{
+  "evaluation_order": [
+    "E3_CRYO_PRESERVATION",
+    "E1_PERFECT_IGNITION",
+    "E2_SUPERNOVA_GAMBIT"
+  ],
+  "flag_groups": {
+    "order_flags": [
+      "salvaged_blueprints",
+      "thermal_discipline",
+      "phase_harmonized",
+      "shield_calibrated",
+      "core_harmonized"
+    ],
+    "supernova_flags": [
+      "greedy_harvest",
+      "overdrive_pact",
+      "rift_siphon_overclock",
+      "singularity_unleashed",
+      "protocol_supernova"
+    ],
+    "cryo_flags": [
+      "cryo_archive_found",
+      "coolant_stockpile",
+      "beacon_encrypted",
+      "cryo_seal_ready",
+      "protocol_cryo_ark"
+    ]
+  },
+  "endings": [
+    {
+      "id": "E1_PERFECT_IGNITION",
+      "priority": 2,
+      "title": "黄金黎明：星核重燃",
+      "subtitle": "Order & Precision Ending",
+      "conditions": {
+        "stage": 5,
+        "min_sync_rate": 100,
+        "min_stability": 65,
+        "max_overheat": 65,
+        "min_order_flags": 3,
+        "forbidden_flags": ["protocol_supernova", "protocol_cryo_ark"],
+        "required_upgrades": ["u5_10"]
+      },
+      "summary": "你以零容错的工程纪律修复了全部五道星核环，在低热噪与高稳态下唤醒了沉睡恒星的黄金黎明。",
+      "narrative": [
+        "第 5 阶段同步率抵达 100.0% 的那一刻，控制室里没有震耳欲聋的警报，只有一声深沉而平稳的低频共鸣穿过整座轨道环。",
+        "每一片冷却翅片都保持在标准色温之内，磁约束环像精密钟表般咬合运转。核心深处那道曾经撕裂星系的创口，在黄金色等离子体的温柔包裹下缓缓闭合。",
+        "窗外的死寂荒原被重新镀上暖金色的光晕。先遣工程母盘的最后一段校验码自动归档：星核寿命预计延续四百亿年，轨道生态圈已具备重启条件。这不是侥幸逃生，而是一次完美的文明接力。"
+      ],
+      "epilogue_tags": ["完美修复", "零结构损毁", "黄金时代重启"]
+    },
+    {
+      "id": "E2_SUPERNOVA_GAMBIT",
+      "priority": 3,
+      "title": "炽烈余烬：超载新生",
+      "subtitle": "Overdrive & Sacrifice Ending",
+      "conditions": {
+        "stage": 5,
+        "min_sync_rate": 100,
+        "forbidden_flags": ["protocol_cryo_ark"],
+        "any_of": [
+          { "has_flag": "protocol_supernova" },
+          { "min_supernova_flags": 2 },
+          { "max_stability": 64.99 },
+          { "min_overheat": 65.01 },
+          { "max_order_flags": 2 }
+        ],
+        "required_upgrades": ["u5_10"]
+      },
+      "summary": "你拆除了所有安全冗余，用近乎疯狂的过载与硬件牺牲强行踹开点火大门——星核活了下来，但轨道环半数化作炽热残骸。",
+      "narrative": [
+        "报警灯早已烧成一片刺眼的白光。你砸碎了最后一道限流罩，把熔融的散热片、退磁的线圈和整整一仓超导储备全部推进主炉心。",
+        "100% 同步的瞬间，狂暴的蓝白色日珥像决堤般冲破三号与四号外环，半座自动阵列在强光中汽化成漫天星雨。但就在剧震平息后的第十二秒，死去已久的星核发出了狂野而有力的第一次心跳。",
+        "这是一颗桀骜不驯的新生恒星，它比设计蓝图更加炽烈，也缩短了三成寿命，外环残骸还要花上数十年才能清理完毕。然而黑夜已经结束，余烬之上，文明获得了继续燃烧的资格。"
+      ],
+      "epilogue_tags": ["超载强燃", "外环半毁", "狂野新生"]
+    },
+    {
+      "id": "E3_CRYO_PRESERVATION",
+      "priority": 1,
+      "title": "静默守望：冰封方舟",
+      "subtitle": "Preservation & Cryo Ark Ending",
+      "conditions": {
+        "stage": 5,
+        "any_of": [
+          {
+            "all_of": [
+              { "has_flag": "protocol_cryo_ark" },
+              { "min_sync_rate": 75 }
+            ]
+          },
+          {
+            "all_of": [
+              { "min_sync_rate": 100 },
+              { "max_stability": 34.99 },
+              { "has_flag": "cryo_seal_ready" }
+            ]
+          },
+          {
+            "all_of": [
+              { "max_stability": 5 },
+              { "missing_upgrade": "u5_09" }
+            ]
+          }
+        ]
+      },
+      "summary": "在即将失控的边缘，你没有赌上一切去强行点火，而是启动了冰封方舟协议，将最后一丝星核火种安全封存于深空永夜。",
+      "narrative": [
+        "当液氦与固态氨冷媒顺着主管道奔涌进炉心，狂跳的过载指针在几秒内跌回冰点。那些曾经刺眼的电弧迅速凝结成一层晶莹的蓝白色冰壳，将暴躁的奇点温柔而坚定地锁入绝对静默。",
+        "星核没有在今天重新照亮星系。轨道环熄灭了所有非必要灯光，只留下那枚早已加密校准的深空信标，在零下两百度的虚空中按世纪为周期缓慢眨眼。",
+        "但火种完好无损。一千年或一万年后的下一批修复者沿着信标赶来时，他们不必面对一片死寂的焦土，而是一座随时可以再次苏醒的完整星核。"
+      ],
+      "epilogue_tags": ["保守存续", "火种封存", "千年守望"]
+    }
+  ]
+}

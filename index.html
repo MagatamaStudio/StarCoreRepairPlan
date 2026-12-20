@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星核修复计划 · Star Core Repair Plan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="stage-1">
+  <div id="bg-layer" aria-hidden="true"></div>
+
+  <header id="hud-top">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <h1>星核修复计划</h1>
+        <p>STAR CORE REPAIR PLAN</p>
+      </div>
+    </div>
+
+    <nav class="stage-tracker" aria-label="阶段进度">
+      <div class="stage-node" data-stage="1"><span class="dot"></span><span class="label">残骸拾荒</span></div>
+      <div class="stage-node" data-stage="2"><span class="dot"></span><span class="label">轨道矩阵</span></div>
+      <div class="stage-node" data-stage="3"><span class="dot"></span><span class="label">裂隙共鸣</span></div>
+      <div class="stage-node" data-stage="4"><span class="dot"></span><span class="label">奇点镇压</span></div>
+      <div class="stage-node" data-stage="5"><span class="dot"></span><span class="label">星核点火</span></div>
+    </nav>
+
+    <div class="hud-actions">
+      <button id="btn-ach" class="mini-btn" type="button">成就 <span id="ach-count">0/18</span></button>
+      <button id="btn-sound" class="mini-btn" type="button">音效：关</button>
+      <button id="btn-reset" class="mini-btn danger" type="button">重置存档</button>
+    </div>
+  </header>
+
+  <section id="resource-bar" aria-label="星核状态">
+    <div class="res-card res-stardust">
+      <div class="res-title">星尘储备</div>
+      <div class="res-value" id="val-stardust">0</div>
+      <div class="res-sub" id="val-cap">货舱上限 2,850</div>
+      <div class="mini-bar"><div class="mini-fill fill-stardust" id="bar-cap"></div></div>
+    </div>
+    <div class="res-card res-stability">
+      <div class="res-title">稳定度</div>
+      <div class="res-value" id="val-stability">75 / 100</div>
+      <div class="res-sub" id="val-stability-rate">—</div>
+      <div class="mini-bar"><div class="mini-fill fill-stability" id="bar-stability"></div></div>
+    </div>
+    <div class="res-card res-overheat" id="card-overheat">
+      <div class="res-title">过热值 <span class="res-tag" id="val-coolmode"></span></div>
+      <div class="res-value" id="val-overheat">0%</div>
+      <div class="res-sub" id="val-overheat-note">第 2 阶段起启用</div>
+      <div class="mini-bar heat-bar">
+        <div class="sweet-zone" id="sweet-zone"></div>
+        <div class="mini-fill fill-overheat" id="bar-overheat"></div>
+      </div>
+    </div>
+    <div class="res-card res-sync" id="card-sync">
+      <div class="res-title">核心完整度 / 同步率</div>
+      <div class="res-value" id="val-sync">0.0%</div>
+      <div class="res-sub" id="val-sync-note">第 5 阶段启用点火注能</div>
+      <div class="mini-bar sync-bar">
+        <div class="mini-fill fill-sync" id="bar-sync"></div>
+        <div class="sync-mark" style="left:75%"></div>
+      </div>
+    </div>
+    <div class="res-card res-time">
+      <div class="res-title">本次修复时长</div>
+      <div class="res-value" id="val-time">00:00</div>
+      <div class="res-sub" id="val-stage-name">阶段 1 · 残骸拾荒</div>
+    </div>
+  </section>
+
+  <main id="main-grid">
+    <section id="core-panel">
+      <div id="stage-goal" class="goal-banner"></div>
+      <div id="alert-slot" class="alert-slot"></div>
+
+      <div id="core-wrap">
+        <div class="orbit-ring ring-outer" aria-hidden="true"></div>
+        <div class="orbit-ring ring-inner" aria-hidden="true"></div>
+        <div id="phase-orbit" class="phase-orbit" aria-hidden="true"></div>
+        <button id="big-button" type="button">
+          <span class="btn-kicker" id="big-btn-kicker">点击聚尘</span>
+          <span class="btn-label" id="big-btn-label">聚尘脉冲</span>
+          <span class="btn-sub" id="big-btn-sub">点击采集游离星尘</span>
+        </button>
+        <div class="combo-badge" id="combo-badge"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+      </div>
+
+      <div id="anomaly-rack" class="anomaly-rack"></div>
+
+      <div class="core-foot">
+        <div class="stat-chip" id="stat-click">单次点击：1</div>
+        <div class="stat-chip" id="stat-auto">自动秒产：0/s</div>
+        <div class="stat-chip" id="stat-combo">连击：0</div>
+        <div class="stat-chip" id="stat-flags">旗标：0</div>
+      </div>
+      <div id="stage-hint" class="stage-hint"></div>
+    </section>
+
+    <aside id="upgrade-panel">
+      <div class="panel-head">
+        <span>修复模块 · 升级</span>
+        <button id="btn-filter" class="mini-btn" type="button">仅当前阶段：关</button>
+      </div>
+      <div id="upgrade-list" class="upgrade-list"></div>
+    </aside>
+  </main>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- 事件弹窗 -->
+  <div id="event-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card event-card">
+      <div class="event-head">
+        <span id="ev-badge" class="ev-badge">常见事件</span>
+        <h2 id="ev-title">事件标题</h2>
+      </div>
+      <p id="ev-text" class="ev-text"></p>
+      <div id="ev-hint" class="ev-hint"></div>
+      <div id="ev-choices" class="ev-choices">
+        <button id="ev-opt-a" class="ev-option" type="button">
+          <span class="ev-opt-tag">选项 A</span>
+          <span class="ev-opt-title" id="ev-opt-a-text"></span>
+          <span class="ev-opt-effects" id="ev-opt-a-effects"></span>
+        </button>
+        <button id="ev-opt-b" class="ev-option" type="button">
+          <span class="ev-opt-tag tag-b">选项 B</span>
+          <span class="ev-opt-title" id="ev-opt-b-text"></span>
+          <span class="ev-opt-effects" id="ev-opt-b-effects"></span>
+        </button>
+      </div>
+      <div id="ev-confirm-row" class="ev-confirm-row">
+        <span id="ev-confirm-hint" class="ev-confirm-hint">先点击一个选项高亮选中；确认前可随时改选另一个。</span>
+        <button id="ev-confirm" class="primary-btn" type="button" disabled>确认选择</button>
+      </div>
+      <div id="ev-result" class="ev-result hidden">
+        <h3>决策已结算</h3>
+        <div id="ev-result-body" class="ev-result-body"></div>
+        <button id="ev-continue" class="primary-btn" type="button">继续修复</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结局弹窗 -->
+  <div id="ending-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card ending-card">
+      <div class="ending-kicker">修复记录 · 本局终局</div>
+      <h2 id="end-title">结局标题</h2>
+      <div id="end-subtitle" class="ending-subtitle"></div>
+      <p id="end-summary" class="ending-summary"></p>
+      <div id="end-narrative" class="ending-narrative"></div>
+      <div id="end-stats" class="ending-stats"></div>
+      <div class="ending-section-title">事件选择记录</div>
+      <div id="end-events" class="ending-events"></div>
+      <div class="ending-section-title">本局成就</div>
+      <div id="end-ach" class="ending-ach"></div>
+      <div class="ending-actions">
+        <button id="btn-restart" class="primary-btn" type="button">重新开始修复</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成就弹窗 -->
+  <div id="ach-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card ach-card">
+      <div class="modal-head-row">
+        <h2>成就档案 <span id="ach-modal-count">0/18</span></h2>
+        <button id="btn-ach-close" class="mini-btn" type="button">关闭</button>
+      </div>
+      <div id="ach-list" class="ach-list"></div>
+    </div>
+  </div>
+
+  <!-- 开场弹窗 -->
+  <div id="intro-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card intro-card">
+      <div class="ending-kicker">纯点击 · 短局 · 五阶段</div>
+      <h2>星核修复计划</h2>
+      <p>一颗濒临崩解的古老恒星正等待最后的工程接力。你只有一只鼠标——点击中央大按钮产出星尘、购买修复模块、应对每 2–3 分钟到来的二选一事件，在约 90–120 分钟内将它从沉寂中唤醒。</p>
+      <ul class="intro-list">
+        <li><b>只点击：</b>大按钮 / 升级项 / 事件选项；不用拖拽与键盘。</li>
+        <li><b>五阶段：</b>聚尘脉冲 → 过载甜蜜区 → 相位锁定 → 磁约束镇压 → 星核点火。</li>
+        <li><b>三结局：</b>黄金黎明 / 炽烈余烬 / 静默守望——取决于你的稳定度、过载与路线旗标。</li>
+        <li><b>自动存档：</b>进度保存在浏览器本地，刷新后继续。</li>
+      </ul>
+      <button id="btn-start" class="primary-btn big" type="button">开始修复</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
